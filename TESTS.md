@@ -25,13 +25,14 @@ verrouillage, mauvaise clé, déverrouillage, redémarrage, restauration avec co
 ## Limites des tests
 
 - Chrome, pas Safari : WebKit ne peut pas être téléchargé dans l'environnement de build.
-- Face ID réel, installation sur l'écran d'accueil et comportement d'iOS en arrière-plan : à vérifier sur l'iPhone 13 d'Enzo.
+- Face ID réel et installation : confirmés à la main sur l'iPhone (ci-dessous).
 
-## À vérifier sur l'iPhone (manuel)
+## Vérifié sur l'iPhone 13 d'Enzo (iOS 26.6.2), 17/12/2026
 
-- [ ] Installation depuis Safari, icône, ouverture plein écran.
-- [ ] Activation Face ID dans l'appli installée (extension PRF).
-- [ ] Déverrouillage Face ID après fermeture complète de l'appli.
-- [ ] Sauvegarde vers Fichiers > iCloud Drive, puis restauration depuis ce fichier.
-- [ ] Mode avion : l'appli s'ouvre et se déverrouille.
+- [x] Installation depuis Safari, ouverture depuis l'icône.
+- [x] Activation Face ID dans l'appli installée (extension PRF).
+- [x] Déverrouillage Face ID après fermeture complète de l'appli.
+- [x] Sauvegarde vers Fichiers > iCloud Drive.
+- [ ] Restauration depuis ce fichier sur l'iPhone (non testée à la main ; couverte par les tests automatiques).
+- [x] Mode avion : l'appli s'ouvre.
 - [ ] Verrouillage après plus d'une minute en arrière-plan.

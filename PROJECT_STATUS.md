@@ -12,7 +12,7 @@ _Mis à jour le 17/12/2026._
 - Hors ligne, installable (manifeste, icônes), bannière de mise à jour.
 
 ## Problèmes / à vérifier
-- Face ID et installation à confirmer sur l'iPhone 13 (voir TESTS.md).
+- Aucun connu. Face ID, sauvegarde iCloud Drive et hors ligne confirmés sur l'iPhone 13 le 17/12/2026.
 
 ## Prochaine étape exacte
 - Lot 2 : demander à Enzo un export CSV Revolut d'un mois, puis construire l'import et le module Finances.
