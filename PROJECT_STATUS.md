@@ -3,19 +3,20 @@
 _Mis à jour le 17/12/2026._
 
 ## Fait
-- Lot 1 (fondations) terminé et testé (33 tests unitaires, 18 tests navigateur).
+- Lot 1 (fondations) terminé, testé et vérifié sur l'iPhone.
+- Lot 2 (finances) terminé et testé : 60 tests unitaires, 24 tests navigateur. Version 0.2.0.
 
 ## Fonctionne
-- Création du coffre, clé de secours, Face ID (testé en simulation), verrouillage auto/manuel, anti-force brute.
-- Sauvegarde chiffrée, restauration vérifiée, export JSON lisible.
-- Navigation iPhone (onglets) et ordinateur (barre latérale), thème auto/clair/sombre, couleurs, taille du texte, modules activables.
-- Hors ligne, installable (manifeste, icônes), bannière de mise à jour.
+- Coffre chiffré, Face ID, clé de secours, verrouillage, sauvegarde/restauration, hors ligne, installation.
+- Finances : import Revolut avec aperçu, catégorisation par règles, opérations, périodes de paie, reste à dépenser,
+  budgets et alertes, charges et revenus fixes (+ export Calendrier), dettes, catégories, export CSV, carte d'accueil.
 
 ## Problèmes / à vérifier
-- Aucun connu. Face ID, sauvegarde iCloud Drive et hors ligne confirmés sur l'iPhone 13 le 17/12/2026.
+- Lot 2 pas encore essayé par Enzo avec son vrai relevé sur l'iPhone.
+- Ses règles personnelles (salaire, loyer payé depuis une poche, virements de famille) se créent dans l'appli, pas dans le code.
 
 ## Prochaine étape exacte
-- Lot 2 : demander à Enzo un export CSV Revolut d'un mois, puis construire l'import et le module Finances.
+- Retour d'Enzo sur le lot 2 (import réel), corrections, puis lot 3 : accueil et coaching.
 
 ## Reprendre dans une nouvelle conversation
 - Dépôt : `zabzabzab762zab/zabzablifezab`. Lire PROJECT_STATUS.md, ROADMAP.md, ARCHITECTURE.md.

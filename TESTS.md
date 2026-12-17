@@ -1,8 +1,8 @@
 # Tests
 
-Dernière exécution : 17/12/2026, lot 1.
+Dernière exécution : 17/12/2026, lot 2.
 
-## Unitaires (Vitest, `npm test`) : 33/33 réussis
+## Unitaires (Vitest, `npm test`) : 60/60 réussis
 
 | Domaine | Ce qui est vérifié |
 | --- | --- |
@@ -13,14 +13,19 @@ Dernière exécution : 17/12/2026, lot 1.
 | Sauvegarde | restauration sur appareil vide ; aucune donnée ni clé en clair dans le fichier ; écrasement complet ; fichier modifié ou tronqué détecté ; autre fichier et version plus récente refusés ; mauvaise clé refusée ; enregistrement d'une autre clé détecté |
 | CSV | séparateur `;`, virgule décimale, guillemets, neutralisation des formules, BOM |
 | Configuration | modules par défaut ; fusion avec valeurs stockées ; version future refusée ; donnée illisible remplacée par défauts |
+| Finances (relevé inventé) | montants au centime (formats fr/en) ; CSV avec guillemets ; lecture Revolut FR ; virements internes miroirs ; opérations annulées et à zéro ignorées ; frais déduits ; doublons au réimport ; paiement en attente mis à jour sans perdre le choix de l'utilisateur ; règles (contient/égal, sens, priorité utilisateur) ; remboursement ; changement de mois et fins de mois (31 → 28/29) ; paies fusionnées et seuil minimum ; période estimée ; totaux sans virements ; dépenses par catégorie et sous-catégories ; charges payées / à venir / en retard ; reste à dépenser (aides incertaines exclues, épargne) ; budgets et seuils ; détection des récurrents ; export calendrier (.ics) |
 
-## Navigateur (Playwright + Chrome, `npm run test:e2e`) : 18/18 réussis
+## Navigateur (Playwright + Chrome, `npm run test:e2e`) : 24/24 réussis
 
 Chaque scénario tourne en **iPhone 13 (390×844)**, **iPhone SE (375×667)** et **ordinateur (1280×800)** :
 confirmation de clé erronée refusée ; cycle complet (création, réglage persistant, sauvegarde téléchargée sans clé en clair,
 verrouillage, mauvaise clé, déverrouillage, redémarrage, restauration avec confirmation) ; fichier abîmé refusé ;
 **Face ID simulé** (authentificateur virtuel avec PRF) : activation puis déverrouillage après redémarrage ;
 **hors ligne** après la première visite ; pas de débordement horizontal, 5 onglets, zones tactiles ≥ 44 px.
+**Finances** (relevé inventé daté autour d'aujourd'hui) : import avec aperçu, réimport sans doublon, catégorisation en un geste,
+reste à dépenser exact (773,01 € attendu), ajout manuel et recherche, budget dépassé, charge fixe + export .ics,
+suppression qui demande confirmation, aucune donnée en clair dans IndexedDB, données retrouvées après verrouillage,
+tous les écrans sans débordement (vides et remplis).
 
 ## Limites des tests
 
@@ -36,3 +41,4 @@ verrouillage, mauvaise clé, déverrouillage, redémarrage, restauration avec co
 - [ ] Restauration depuis ce fichier sur l'iPhone (non testée à la main ; couverte par les tests automatiques).
 - [x] Mode avion : l'appli s'ouvre.
 - [ ] Verrouillage après plus d'une minute en arrière-plan.
+- [ ] Lot 2 : import du vrai relevé Revolut dans l'appli et vérification du reste à dépenser.

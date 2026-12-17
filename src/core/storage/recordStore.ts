@@ -18,6 +18,9 @@ export interface RecordStore {
   put<T>(type: string, id: string, data: T): Promise<StoredRecord<T>>;
   remove(type: string, id: string): Promise<void>;
   count(): Promise<number>;
+  /** Writes many records of one type in a single transaction (all or nothing). */
+  putMany<T>(type: string, items: { id: string; data: T }[]): Promise<void>;
+  removeMany(type: string, ids: string[]): Promise<void>;
 }
 
 export const RECORD_ENVELOPE_VERSION = 1;
@@ -63,5 +66,22 @@ export class EncryptedRecordStore implements RecordStore {
 
   count() {
     return this.db.records.count();
+  }
+
+  async putMany<T>(type: string, items: { id: string; data: T }[]) {
+    if (type.includes(':')) throw new Error('Record type cannot contain ":"');
+    const updatedAt = Date.now();
+    // Encrypt first (async crypto cannot run inside an IndexedDB transaction), then write at once.
+    const rows: EncryptedRow[] = await Promise.all(
+      items.map(async ({ id, data }) => {
+        const { iv, ct } = await sealJson(this.dek, data, recordAad(type, id));
+        return { id: rowKey(type, id), type, updatedAt, v: RECORD_ENVELOPE_VERSION, iv, ct };
+      }),
+    );
+    await this.db.records.bulkPut(rows);
+  }
+
+  async removeMany(type: string, ids: string[]) {
+    await this.db.records.bulkDelete(ids.map((id) => rowKey(type, id)));
   }
 }

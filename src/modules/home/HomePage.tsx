@@ -4,7 +4,8 @@
  */
 import { CloudUpload, Smartphone } from 'lucide-react';
 import { useVault } from '../../app/vaultContext';
-import { Button, Card, Notice, Page } from '../../ui/primitives';
+import { Button, Card, Page } from '../../ui/primitives';
+import { FinanceHomeCard } from '../finances/ui/FinancesPage';
 import { daysSince, isIos, isStandalone } from '../../ui/format';
 import { navigate } from '../../app/router';
 
@@ -33,6 +34,8 @@ export function HomePage() {
         </Card>
       )}
 
+      {config.modules.finances.enabled && <FinanceHomeCard />}
+
       <Card>
         <div className="flex items-start gap-3">
           <CloudUpload className={`mt-0.5 shrink-0 ${backupLate ? 'text-warning' : 'text-good'}`} size={22} />
@@ -52,12 +55,11 @@ export function HomePage() {
         <h2 className="text-[17px] font-semibold">Ton Life OS se construit</h2>
         <ol className="mt-3 space-y-2 text-[15px]">
           <li className="flex gap-2"><span className="text-good">✓</span> Lot 1 : coffre chiffré, Face ID, sauvegardes, navigation.</li>
-          <li className="flex gap-2"><span className="text-ink-3">○</span> Lot 2 : finances (import Revolut, budgets, reste à dépenser).</li>
+          <li className="flex gap-2"><span className="text-good">✓</span> Lot 2 : finances (import Revolut, budgets, reste à dépenser).</li>
           <li className="flex gap-2"><span className="text-ink-3">○</span> Lot 3 : accueil personnalisé, épargne, envies, conseiller.</li>
         </ol>
       </Card>
 
-      <Notice>Cet écran affichera ton reste à dépenser du jour dès que tes premières transactions seront importées.</Notice>
     </Page>
   );
 }

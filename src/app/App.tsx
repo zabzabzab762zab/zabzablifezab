@@ -1,3 +1,13 @@
+import type { ComponentType } from 'react';
+import { FinanceProvider } from '../modules/finances/data/financeContext';
+import { BudgetsPage } from '../modules/finances/ui/BudgetsPage';
+import { CategoriesPage } from '../modules/finances/ui/CategoriesPage';
+import { DebtsPage } from '../modules/finances/ui/DebtsPage';
+import { FinanceSettingsPage } from '../modules/finances/ui/FinanceSettingsPage';
+import { FinancesPage } from '../modules/finances/ui/FinancesPage';
+import { ImportPage } from '../modules/finances/ui/ImportPage';
+import { RecurringPage } from '../modules/finances/ui/RecurringPage';
+import { TransactionsPage } from '../modules/finances/ui/TransactionsPage';
 import { HomePage } from '../modules/home/HomePage';
 import { ModulePage } from '../modules/more/ModulePage';
 import { MorePage } from '../modules/more/MorePage';
@@ -17,7 +27,22 @@ import { UpdateBanner } from './UpdateBanner';
 import { useAutoLock } from './useAutoLock';
 import { useVault } from './vaultContext';
 
-function Routes({ path }: { path: string }) {
+const FINANCE_ROUTES: Record<string, ComponentType> = {
+  '/finances': FinancesPage,
+  '/finances/transactions': TransactionsPage,
+  '/finances/import': ImportPage,
+  '/finances/budgets': BudgetsPage,
+  '/finances/fixes': RecurringPage,
+  '/finances/dettes': DebtsPage,
+  '/finances/categories': CategoriesPage,
+  '/finances/reglages': FinanceSettingsPage,
+};
+
+function Routes({ path: full }: { path: string }) {
+  const { config } = useVault();
+  const path = full.split('?')[0];
+  const Finance = FINANCE_ROUTES[path];
+  if (Finance && config.modules.finances.enabled) return <Finance key={full} />;
   switch (path) {
     case '/': return <HomePage />;
     case '/plus': return <MorePage />;
@@ -46,7 +71,7 @@ export function App() {
   if (status === 'loading') body = <div className="min-h-dvh" aria-busy="true" />;
   else if (status === 'new') body = <Onboarding />;
   else if (status === 'locked') body = <LockScreen />;
-  else body = <Shell path={path}><Routes path={path} /></Shell>;
+  else body = <FinanceProvider><Shell path={path.split('?')[0]}><Routes path={path} /></Shell></FinanceProvider>;
 
   return (
     <>

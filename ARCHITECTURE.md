@@ -25,6 +25,10 @@ src/
   app/             contexte du coffre, routeur, navigation, verrouillage auto, shell
   screens/         écrans hors navigation : bienvenue, verrou, restauration
   modules/         une page ou un dossier par module (home, finances, goals, sport, more, settings…)
+    finances/
+      domain/      logique pure testée : montants, Revolut, règles, import, périodes, calculs, .ics
+      data/        FinanceProvider : charge/enregistre via RecordStore (un enregistrement chiffré par opération)
+      ui/          écrans (vue, opérations, import, budgets, fixes, dettes, catégories, réglages)
   ui/              composants partagés (Page, Group, Row, Button, Sheet…) et formatage
 ```
 
